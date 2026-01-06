@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="apple-touch-icon" sizes="180x180" href="aaron.png">
+<link rel="icon" type="image/png" sizes="32x32" href="aaron.png">
+<link rel="icon" type="image/png" sizes="16x16" href="aaron.png">
+<title>Christmas Letter ni Biloy</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Salsa&display=swap" rel="stylesheet">
+
+<style>
+/* RESET */
+*{margin:0;padding:0;box-sizing:border-box;font-family:"Salsa",cursive;}
+body{min-height:100vh;overflow:hidden;}
+
+/* CHRISTMAS THEME */
+:root{
+  --color-background:#0f3d2e;
+  --color-primary:#c62828;
+  --color-secondary:#8e0000;
+  --color-accent:#fbc02d;
+  --color-sheet:#fffaf0;
+  --color-text:#b71c1c;
+  --silver:#d9d9d9;
+  --white:#ffffff;
+}
+
+/* ================= AUTH PAGE ================= */
+.auth-page{
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(to bottom, #0f3d2e, #1b5e20);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+.auth-card{
+  background: var(--color-sheet);
+  padding: 3rem;           /* increased padding */
+  width: 400px;            /* wider card */
+  border-radius: 1.2rem;   /* slightly rounder */
+  text-align: center;
+  box-shadow: 0 25px 50px rgba(0,0,0,.4); /* stronger shadow */
+}
+
+.auth-card h2{
+  color: var(--color-primary);
+  margin-bottom: 1.5rem;  /* more spacing */
+  font-size: 1.8rem;      /* larger title */
+}
+
+.auth-card input{
+  width: 100%;
+  padding: 0.8rem;       /* bigger inputs */
+  margin: 0.6rem 0;      /* more spacing between inputs */
+  border-radius: 0.6rem;
+  border: 1px solid var(--silver);
+  font-size: 1rem;       /* bigger text inside input */
+}
+
+.auth-card button{
+  width: 100%;
+  padding: 0.8rem;       /* bigger button */
+  margin-top: 1.2rem;
+  background: var(--color-primary);
+  color: white;
+  border: none;
+  border-radius: 0.6rem;
+  cursor: pointer;
+  font-size: 1rem;       /* bigger button text */
+}
+
+.auth-card p{
+  margin-top: 1.2rem;
+  font-size: 1rem;       /* bigger hint text */
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+/* ================= MAIN APP ================= */
+
+
+    /* Letter Styles */
+    #app{
+        background-color: var(--color-background);
+        width: 100dvw;
+        height: 100dvh;
+        display: flex;
+        gap: 5vh;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+    }
+
+    .brand, .letter{
+        transition: 1s ease-in-out;
+    }
+    
+    .letter{
+        margin-bottom: 0vh;
+        width: 20vw;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        animation: letter-lift 3s ease-in-out infinite;
+    }
+    
+    .brand{
+        position: absolute;
+        left: 0%;
+        top: 0%;
+        text-align: center;
+        color: var(--color-primary);
+        font-size: .4rem;
+        opacity: .8;
+        margin: 1rem;
+        border-radius: 1em;
+    }
+    
+    .envelope{
+        position: relative;
+        display: flex;
+        cursor: pointer;
+        justify-content: center;
+        width: 80vw;
+        aspect-ratio: 5/3;
+        background-color: var(--color-primary);
+    }
+    
+    .envelope::after{
+        content: '';
+        position: absolute;
+        bottom: 0;
+        border-left: 80vw solid var(--color-accent);
+        border-top: calc(calc(80vw * 3) / 5) solid transparent;
+        pointer-events: none;
+        z-index: 4;
+    }
+    .envelope::before{
+        content: '';
+        pointer-events: none;
+        position: absolute;
+        bottom: 0;
+        border-right: 80vw solid var(--color-text);
+        border-top: calc(calc(80vw * 3) / 5) solid transparent;
+        transform: perspective(400px);
+        z-index: 3;
+    }
+    
+    .envelopeHeader{
+        bottom: 0;
+        left: 0;
+        padding: 5%;
+        list-style: none;
+        position: absolute;
+        color: var(--color-text);
+        z-index: 5;
+    }
+    
+    .envelopeHeader li{
+        display: flex;
+        font-size: calc(1.4vw + 1vh);
+        text-transform: capitalize;
+        gap: .4rem;
+    }
+    
+    .envelopeHeader li p:last-child{
+        color: var(--color-secondary);
+    }
+    
+    .letterSheet{
+        display: flex;
+        justify-content: center;
+        flex-direction: column;
+        cursor: pointer;
+        transition: 1s ease-in-out;
+        width: 90%;
+        padding: 5%;
+        gap: 5%;
+        height: 100%;
+        background-color: var(--color-sheet);
+    }
+    
+    .letterSheet__title{
+        width: 90%;
+        color: var(--color-primary);
+        font-size: calc(1.5vw + 1.5vh);
+    }
+    .letterSheet__text{
+        color: var(--color-text);
+        font-size: calc(2vw + 1vh);
+    }
+    
+    .cover{
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        fill: var(--color-secondary);
+        z-index: 5;
+        transform-origin: top;
+    }
+    
+    .shadowLetter{
+        display: flex;
+        justify-content: center;
+        position: relative;
+        width: 50%;
+        margin-top: 5%;
+        margin-bottom: 3%;
+        opacity: .3;
+        height: 1%;
+        background-color: var(--silver);
+        animation: shadow-lift 3s ease-in-out infinite;
+        border-radius: 100% 100% 100% 100%;
+    }
+    
+    .letterSheet-up{
+        transform: translateY(-10%);
+        z-index: 2;
+    }
+    
+    .open{
+        fill: var(--color-primary);
+        animation: open-letter 2s ease-in-out forwards;
+    }
+    
+	.zoomIn {
+		animation: zoom-sheet-up 1.5s ease forwards;
+		text-rendering: optimizeLegibility;
+	}
+    
+    .clickHere{
+        position: absolute;
+        pointer-events: none;
+        top: 30%;
+        left: 50%;
+        width: 30vw;
+        max-width: 300px;
+        opacity: .3;
+        aspect-ratio: 1/1;
+        border-radius: 50%;
+        animation: tap 4s ease infinite forwards;
+        z-index: 10;
+    }
+    
+    .clickHere path{
+        stroke: var(--silver);
+    }
+    
+    /* Animations */
+    
+	@keyframes zoom-sheet-up {
+		0% {
+			transform: translate(0%, -10%);
+		}
+		30% {
+			transform: translate(0%, -100%);
+		}
+		100% {
+			transform: translate(0%, -30%);
+			z-index: 10;
+		}
+	}
+
+    @keyframes tap {
+        0%, 20%, 40%, 100%{
+            opacity: 0;
+        }10%,30%{
+            opacity: .5;
+        }
+    }
+
+    @keyframes open-letter{
+        0%{
+            transform: rotateX(0deg);
+            fill: var(--color-secondary);
+        }49%{
+            fill: var(--color-secondary);
+        }50%{
+            z-index: 2;
+            fill: var(--color-primary);
+        }100%{
+            transform: translateY(1px) rotateX(180deg);
+            fill: var(--color-primary);
+            z-index: 2;
+        }
+    }
+    
+    @keyframes letter-lift{
+        0%,100%{
+            transform: translateY(0);
+        }60%{
+            transform: translateY(-2%);
+        }
+    }
+    
+    @keyframes shadow-lift {
+        0%,100%{
+            transform: scale(1.1);
+        }60%{
+            transform: scale(1);
+        }
+    }
+
+    @media (orientation: landscape) {
+
+        .letter{
+            width: 50vw;
+        }
+
+        .envelope{
+            transform: scale(.7) translateY(20%);
+        }
+        .letterSheet__title{
+            font-size: calc(2vw + 3vh);
+        }
+        .letterSheet__text{
+            font-size: calc(1vw + 2vh);
+        }
+        .shadowLetter{
+            margin-top: 0%;
+            width: 40vw;
+            min-height: 3%;
+        }
+    }
+	/* Closing animation for letter */
+.close {
+    animation: close-letter 1s ease-in-out forwards;
+}
+
+@keyframes close-letter {
+    0% {
+        transform: translateY(1px) rotateX(180deg);
+        fill: var(--color-primary);
+    }
+    100% {
+        transform: rotateX(0deg);
+        fill: var(--color-secondary);
+    }
+}
+/* Mobile adjustments */
+@media (max-width: 768px) {
+    .letter {
+        width: 80vw;  /* envelope takes most of the screen */
+    }
+
+    .envelope {
+        width: 90vw;
+        aspect-ratio: 5/3;
+    }
+
+    .letterSheet__title {
+        font-size: calc(4vw + 2vh); /* bigger on mobile */
+    }
+
+    .letterSheet__text {
+        font-size: calc(3.5vw + 1.5vh);
+    }
+
+    .clickHere {
+        width: 20vw;
+        top: 35%;
+    }
+
+    .shadowLetter {
+        width: 70%;
+        margin-top: 3%;
+        min-height: 2%;
+    }
+}
+
+	/* SNOW */
+.snow {
+  position: absolute;
+  top: -10px;
+  color: white;
+  pointer-events: none;
+  animation-name: snow;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+@keyframes snow {
+  0% { transform: translateY(-10px); }
+  100% { transform: translateY(110vh); }
+}
+
+  #loginSnow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1; /* behind the login card */
+}
+
+</style>
+</head>
+<body>
+
+<!-- LOGIN PAGE -->
+<div id="authPage" class="auth-page">
+  <div class="auth-card">
+    <h2>🎄 Login ka muna boi</h2>
+    <input type="text" id="loginUser" placeholder="Username">
+    <input type="password" id="loginPass" placeholder="Password">
+    <button onclick="login()">Login</button>
+    <div id="loginSnow"></div> 
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="app">
+  <div class="brand">
+    <h1>UWU KA SAKIN</h1>
+  </div>
+  <div class="letter" id="letter">
+    <div class="envelope" onclick="openLetter()">
+      <ul class="envelopeHeader">
+        <li>
+          <p class="envelopeHeader__from">from:</p>
+          <p class="envelopeHeader__from" id="from">Master Aaron</p>
+        </li>
+        <li>
+          <p class="envelopeHeader__to">to:</p>
+          <p class="envelopeHeader__to" id="to">Jane Smith</p>
+        </li>
+      </ul>
+      <svg class="cover" id="cover" viewBox="0 0 500 300" xmlns="http://www.w3.org/2000/svg">
+        <path d="M 0 0 L 500 0 L 275 150 Q 250 175 225 150 L 0 0 Z" />
+      </svg>
+      <div class="letterSheet" id="letterSheet">
+        <h2 class="letterSheet__title" id="title">
+          Dear Friend
+        </h2>
+        <!-- letter to say to my friend that she is a good friend -->
+        <p class="letterSheet__text" id="message">
+           I hope this letter finds you well. I want you to know how much your friendship means to me. You've always been there for me, and I appreciate you more than words can say.
+<br/>
+<br/>
+With all my love,<br>
+John ❤️
+        </p>
+      </div>
+    </div>
+    <svg class="clickHere" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M7 7L5.5 5.5M15 7L16.5 5.5M5.5 16.5L7 15M11 5L11 3M5 11L3 11M17.1603 16.9887L21.0519 15.4659C21.4758 15.3001 21.4756 14.7003 21.0517 14.5346L11.6992 10.8799C11.2933 10.7213 10.8929 11.1217 11.0515 11.5276L14.7062 20.8801C14.8719 21.304 15.4717 21.3042 15.6375 20.8803L17.1603 16.9887Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+  </div>
+  <div class="shadowLetter" id="shadowLetter">
+  </div>
+</div>
+
+<script>
+// Disable right-click
+document.addEventListener('contextmenu', function(e) {
+    e.preventDefault();
+    alert("Right-click is disabled on this page 😅");
+});
+
+// Disable common developer shortcuts
+document.addEventListener('keydown', function(e) {
+    // F12
+    if (e.key === "F12") {
+        e.preventDefault();
+        alert("Right-click is disabled on this page 😅");
+    }
+    // Ctrl+Shift+I / Ctrl+Shift+J / Ctrl+U
+    if (e.ctrlKey && (e.shiftKey && (e.key === "I" || e.key === "J") || e.key === "U")) {
+        e.preventDefault();
+        alert("Right-click is disabled on this page 😅");
+    }
+});
+
+
+/* ---------- MULTIPLE ACCOUNTS ---------- */
+const accounts = {
+  cindy: {
+    pass: "cindycasquejo",
+    to: "Cindy",
+    title: "Merry Christmas!",
+    message: "hi cindyy, wako kibaw ano sasabehen ko pero first of all hhehe merry christmas and happy new year diayy. Thank you kaayooo kay naa mo kalingaw nako mu comfort kung di ko okay maski ug di ko mu share and thank you kay always mo musabot sa akoa and i hope mu share pud kas akoa ug naa kay problemss willing man ko maminaw bah naunsa baka caring baya ko na amigo uwu uwu ka sakin boiii. Ayaw kalimot ha nga naa rako or kami ug naa man kay gusto i rant ari isumbong namo or nako or kung naay mangaway nimo kay ato kulatahon. okay mao rto kay kapoy na daghan storya NYAHAAHHHAHA big hugs ka sakinn :>"
+  },
+  cyfhel: {
+    pass: "cyfheljayepinos",
+    to: "Cyfhel",
+    title: "Merry Christmas!",
+    message: "hi saypilll, we wish you a merry christmas we wish you a merry christmas we wish you a merry christmas and a happy new year! oh diba anad ko mukanta btaw oi thank uu kaayooo sa natabang nimos akoa and unta makabaws rako puhon and thank kaayoo kay naka amigo ko pareha nimo na kabuotann and sorry kaayoo kay palaaway kaayo ko nimoo HAHAHAHAHAHA basta hinumdumii naa rakoo ha og mag need kag tabang or need nimo kastorya and unta makakita nakag uyab aron duha nata magmaoy NYAHAHAHAHAHAH btaw oiii thank uuu kaayo samot nas autocad dako kaykag tabang nakoo nya taas kaykag pasensya NYAHAHAAHH pero mas taas kog height. unsa naman ni akong gipangyawyaw oi T T btaw oi mao ratooo amping sa laypp big hugs ka sakinnn :>"
+  },
+  rachel: {
+    pass: "rachelanncastolo",
+    to: "Rachel",
+    title: "Merry Christmas!",
+    message: "hi chelllyy, Merry Christmas and Happy New Year to our unika iha charr NYAHAHAAHAH btaw oii thank uuu kaayo cheeel kay buotan kayka na pagka amigo maski badlungon kayko NYAHAHAAHAH naa ra gihapon ka musabot HEHEEH and stay strong mos imo bb boiii sana all nalangg HAAHHHAHAH edi kamo na huwata akoa ug makakita ko og tarung nawa inyo sa ron GRRR. ayaw kalimot chel nga naa rako always og mag need kag tabang samot nag naa kay suguon diras ub or mag need kag ka rant or kastorya naa rako or kamiii maminaw sa imohaa. Salig kay iphone sige ois mao rato kay wa nako ma ingon T T. Big hugss ka sakinn:>>"
+  }
+};
+
+/* ---------- LOGIN ---------- */
+function login(){
+  const user = document.getElementById("loginUser").value.trim();
+  const pass = document.getElementById("loginPass").value.trim();
+
+  if(accounts[user] && accounts[user].pass === pass){
+    // set personalized letter
+    document.getElementById("to").textContent = accounts[user].to;
+    document.getElementById("title").textContent = accounts[user].title;
+    document.getElementById("message").textContent = accounts[user].message;
+
+    document.getElementById("authPage").style.display = "none";
+    document.getElementById("app").style.display = "flex";
+  } else {
+    alert("Incorrect username or password!");
+  }
+}
+let cover = document.getElementById("cover");
+let clickHere = document.getElementsByClassName("clickHere")[0];
+let letterSheet = document.getElementById("letterSheet");
+let letter = document.getElementById("letter");
+let shadowLetter = document.getElementById("shadowLetter");
+
+function openLetter() {
+    if (!cover.classList.contains("open")) {
+        // Open the letter
+        cover.classList.add("open");
+        cover.classList.remove("close"); // remove any closing animation
+
+        setTimeout(() => {
+            letterSheet.style.zIndex = "2";
+            clickHere.style.display = "none";
+            letter.style.animationIterationCount = "1";
+            shadowLetter.style.animationIterationCount = "1";
+            letterSheet.classList.add("zoomIn");
+        }, 1500);
+    } else {
+        // Close the letter
+        cover.classList.remove("open");
+        cover.classList.add("close"); // add closing animation
+
+        letterSheet.classList.remove("zoomIn");
+        clickHere.style.display = "block";
+        letter.style.animationIterationCount = "infinite";
+        shadowLetter.style.animationIterationCount = "infinite";
+
+        // Optional: reset zIndex after animation ends
+        setTimeout(() => {
+            letterSheet.style.zIndex = "1";
+        }, 1500); // same as animation duration
+    }
+}
+
+
+
+/* SNOW */
+function createSnow(container) {
+  for (let i = 0; i < 100; i++) {
+    let s = document.createElement("div");
+    s.className = "snow";
+    s.innerHTML = "❄";
+    
+    // Random horizontal position
+    s.style.left = Math.random() * 100 + "vw";
+    
+    // Random size
+    s.style.fontSize = Math.random() * 10 + 10 + "px";
+    
+    // Random fall duration between 5-15s
+    let duration = 5 + Math.random() * 10;
+    s.style.animationDuration = duration + "s";
+    
+    // Random animation delay between 0-15s
+    s.style.animationDelay = Math.random() * 15 + "s";
+    
+    container.appendChild(s);
+  }
+}
+
+// Snow for login page
+createSnow(document.getElementById("loginSnow"));
+
+// Snow for app page
+createSnow(document.body);
+
+
+// Disable common developer shortcuts
+
+</script>
+
+</body>
+</html>
